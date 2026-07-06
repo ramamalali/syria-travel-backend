@@ -27,7 +27,9 @@ pool.connect((err, client, release) => {
 });
 
 // ---------------- الروابط (APIs) ----------------
-
+app.get('/', (req, res) => {
+    res.send('Server is alive!');
+});
 //// رابط جلب بيانات النافبار المترجمة مباشرة (GET)
 app.get('/api/navbar', async (req, res) => {
   const lang = req.query.lang || 'ar'; 
