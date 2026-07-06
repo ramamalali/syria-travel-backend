@@ -5,15 +5,21 @@ import pg from 'pg';
 
 const { Pool } = pg;
 dotenv.config();
-
+const express = require('express');
+const cors = require('cors');
 const app = express();
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
-});
+
 
 app.use(cors());
 app.use(express.json());
+
+
+
+// 3. مسار افتراضي للتأكد أن السيرفر يعمل
+app.get('/', (req, res) => {
+    res.send('Server is alive and working!');
+});
+
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
@@ -921,6 +927,11 @@ app.delete('/api/bookings/:booking_code', async (req, res) => {
     console.error("خطأ أثناء حذف الحجز:", err.message);
     res.status(500).json({ error: "حدث خطأ في السيرفر أثناء حذف الحجز" });
   }
+});
+
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
 });
 
 
