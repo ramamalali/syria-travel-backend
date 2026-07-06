@@ -26,6 +26,7 @@ pool.connect((err, client, release) => {
 
 // 3. مسار اختبار أساسي للسيرفر (يوضع مرة واحدة فقط)
 app.get('/', (req, res) => {
+    console.log(`⏰ تم استقبال وخز التنبيه من Cron-Job في التوقيت: ${new Date().toISOString()}`);
     res.send('Sawa Travel Server is alive and working!');
 });
 //// رابط جلب بيانات النافبار المترجمة مباشرة (GET)
