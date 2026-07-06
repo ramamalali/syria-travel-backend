@@ -5,36 +5,28 @@ import pg from 'pg';
 
 const { Pool } = pg;
 dotenv.config();
-const express = require('express');
-const cors = require('cors');
+
 const app = express();
 
-
+// 1. الـ Middlewares الأساسية
 app.use(cors());
 app.use(express.json());
 
-
-
-// 3. مسار افتراضي للتأكد أن السيرفر يعمل
-app.get('/', (req, res) => {
-    res.send('Server is alive and working!');
-});
-
-
+// 2. إعداد قاعدة البيانات وتوصيلها (Neon PostgreSQL)
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
 });
 
-// اختبار الاتصال
+// اختبار الاتصال بقاعدة البيانات
 pool.connect((err, client, release) => {
-  if (err) return console.error('❌ فشل الاتصال:', err.stack);
+  if (err) return console.error('❌ فشل الاتصال بقاعدة البيانات:', err.stack);
   console.log('🎯 متصل بقاعدة بيانات PostgreSQL بنجاح!');
   release();
 });
 
-// ---------------- الروابط (APIs) ----------------
+// 3. مسار اختبار أساسي للسيرفر (يوضع مرة واحدة فقط)
 app.get('/', (req, res) => {
-    res.send('Server is alive!');
+    res.send('Sawa Travel Server is alive and working!');
 });
 //// رابط جلب بيانات النافبار المترجمة مباشرة (GET)
 app.get('/api/navbar', async (req, res) => {
